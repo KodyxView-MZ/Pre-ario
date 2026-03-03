@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANTIX TECH • Tabela de Preços</title>
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0c;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* HEADER - SOMENTE LOGO E NOME */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .header-date {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        /* TÍTULO DA TABELA */
+        .table-title {
+            margin-bottom: 2rem;
+        }
+
+        .table-title h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .table-title p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* TABELA PRINCIPAL */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 3rem;
+        }
+
+        .pricing-table th {
+            background: rgba(0, 0, 0, 0.5);
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 1.2rem 1rem;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .pricing-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .service-icon {
+            width: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.2rem;
+        }
+
+        .service-name {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .service-desc {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+            max-width: 280px;
+        }
+
+        .price-cell {
+            font-weight: 600;
+            color: #ffffff;
+            white-space: nowrap;
+            font-size: 1.1rem;
+        }
+
+        .price-small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.3);
+            display: block;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.6rem;
+            font-weight: 500;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-left: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+        }
+
+        .badge-popular {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* TÍTULOS DAS SEÇÕES */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin: 3rem 0 1.5rem;
+            color: #ffffff;
+            border-left: 3px solid rgba(255, 255, 255, 0.3);
+            padding-left: 1rem;
+        }
+
+        /* TABELAS SECUNDÁRIAS */
+        .extras-table, .maintenance-table, .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(20, 20, 25, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 2.5rem;
+        }
+
+        .extras-table th, .maintenance-table th, .comparison-table th {
+            background: rgba(0, 0, 0, 0.3);
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .extras-table td, .maintenance-table td, .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th {
+            text-align: center;
+        }
+
+        .comparison-table td {
+            text-align: center;
+        }
+
+        .comparison-table .feature-item {
+            text-align: left;
+            font-weight: 400;
+        }
+
+        .yes {
+            color: rgba(200, 255, 200, 0.9);
+        }
+
+        .no {
+            color: rgba(255, 200, 200, 0.5);
+        }
+
+        .limited {
+            color: rgba(255, 255, 200, 0.7);
+        }
+
+        .discount {
+            color: rgba(200, 255, 200, 0.9);
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.2rem 1rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+
+        /* CARDS MOBILE */
+        .pricing-cards {
+            display: none;
+        }
+
+        /* BOTÕES - SOMENTE BRANCO E PRETO */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            padding: 0.9rem 2.5rem;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: #cccccc;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #ffffff;
+        }
+
+        /* NOTA */
+        .note {
+            background: rgba(255, 255, 255, 0.02);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 3px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9rem;
+        }
+
+        .note i {
+            margin-right: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* RODAPÉ */
+        .footer {
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .contact-info i {
+            width: 16px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 0;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444444;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 1024px) {
+            .pricing-table {
+                font-size: 0.85rem;
+            }
+            
+            .service-desc {
+                max-width: 150px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .pricing-table {
+                display: none;
+            }
+            
+            .pricing-cards {
+                display: block;
+            }
+            
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+        }
+
+        /* CARDS MOBILE */
+        .pricing-card {
+            background: rgba(20, 20, 25, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .pricing-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-card-header i {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.4);
+            width: 30px;
+        }
+
+        .pricing-card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .pricing-card-price {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card-features {
+            list-style: none;
+        }
+
+        .pricing-card-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .pricing-card-features i {
+            width: 16px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* EFEITO FADE NO SCROLL */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER SOMENTE LOGO -->
+        <div class="header fade-up">
+            <div class="logo-area">
+                <div class="logo-img">
+                    <!-- SEU LOGO AQUI -->
+                    <img src="ei_1772343559707-removebg-preview.png" alt="VANTIX TECH">
+                </div>
+                <div class="logo-text">
+                    <h1>VANTIX TECH</h1>
+                    <p>SOLUÇÕES DIGITAIS</p>
+                </div>
+            </div>
+            <div class="header-date">
+                <i class="far fa-calendar"></i> 2026 • TABELA DE PREÇOS
+            </div>
+        </div>
+
+        <!-- TABELA PRINCIPAL -->
+        <div class="table-title fade-up">
+            <h2>Planos de Criação de Sites</h2>
+            <p>Valores em Meticais • Parcelamento em até 6x</p>
+        </div>
+
+        <table class="pricing-table fade-up">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>SERVIÇO</th>
+                    <th>DESCRIÇÃO</th>
+                    <th>PRAZO</th>
+                    <th>INVESTIMENTO</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="service-icon"><i class="far fa-file"></i></td>
+                    <td>
+                        <span class="service-name">Site Institucional</span>
+                        <span class="badge">BÁSICO</span>
+                    </td>
+                    <td><span class="service-desc">Página única, design responsivo, formulário de contato, redes sociais</span></td>
+                    <td>3 dias</td>
+                    <td class="price-cell">1.500 MT <span class="price-small">à vista</span></td>
+                </tr>
+                <tr>
+                    <td class="service-icon"><i class="far fa-building"></i></td>
+                    <td>
+                        <span class="service-name">Site Profissional</span>
+                        <span class="badge badge-popular">RECOMENDADO</span>
+                    </td>
+                    <td><span class="service-desc">5 páginas, catálogo de produtos, formulários, mapa, WhatsApp</span></td>
+                    <td>5 dias</td>
+                    <td class="price-cell">3.500 MT <span class="price-small">2x 1.750 MT</span></td>
+                </tr>
+                <tr>
+                    <td class="service-icon"><i class="fas fa-shopping-cart"></i></td>
+                    <td>
+                        <span class="service-name">E-commerce</span>
+                    </td>
+                    <td><span class="service-desc">Loja virtual, carrinho, pagamentos, estoque, área de cliente</span></td>
+                    <td>10 dias</td>
+                    <td class="price-cell">6.900 MT <span class="price-small">4x 1.725 MT</span></td>
+                </tr>
+                <tr>
+                    <td class="service-icon"><i class="far fa-gem"></i></td>
+                    <td>
+                        <span class="service-name">Site Premium</span>
+                        <span class="badge">DESTAQUE</span>
+                    </td>
+                    <td><span class="service-desc">Efeitos avançados, animações, design exclusivo, performance</span></td>
+                    <td>12 dias</td>
+                    <td class="price-cell">8.900 MT <span class="price-small">6x 1.483 MT</span></td>
+                </tr>
+                <tr>
+                    <td class="service-icon"><i class="far fa-chart-bar"></i></td>
+                    <td>
+                        <span class="service-name">Landing Page</span>
+                    </td>
+                    <td><span class="service-desc">Página de vendas, alta conversão, captura de leads, botões estratégicos</span></td>
+                    <td>4 dias</td>
+                    <td class="price-cell">2.900 MT <span class="price-small">2x 1.450 MT</span></td>
+                </tr>
+                <tr>
+                    <td class="service-icon"><i class="far fa-address-card"></i></td>
+                    <td>
+                        <span class="service-name">Cartão Digital</span>
+                    </td>
+                    <td><span class="service-desc">Cartão virtual, QR code, links, botão WhatsApp, informações completas</span></td>
+                    <td>2 dias</td>
+                    <td class="price-cell">1.200 MT <span class="price-small">à vista</span></td>
+                </tr>
+                <tr>
+                    <td class="service-icon"><i class="far fa-images"></i></td>
+                    <td>
+                        <span class="service-name">Portfólio</span>
+                    </td>
+                    <td><span class="service-desc">Galeria de imagens, projetos, depoimentos, contato profissional</span></td>
+                    <td>5 dias</td>
+                    <td class="price-cell">3.200 MT <span class="price-small">2x 1.600 MT</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- CARDS MOBILE -->
+        <div class="pricing-cards">
+            <div class="pricing-card fade-up">
+                <div class="pricing-card-header">
+                    <i class="far fa-file"></i>
+                    <h3>Site Institucional</h3>
+                </div>
+                <div class="pricing-card-price">1.500 MT</div>
+                <ul class="pricing-card-features">
+                    <li><i class="far fa-check-circle"></i> Até 5 páginas ou mais</li>
+                    <li><i class="far fa-check-circle"></i> Design responsivo</li>
+                    <li><i class="far fa-check-circle"></i> Formulário de contato</li>
+                    <li><i class="far fa-check-circle"></i> Redes sociais</li>
+                </ul>
+                <div style="color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 1rem;">Prazo: 1 dias</div>
+            </div>
+            
+            <div class="pricing-card fade-up">
+                <div class="pricing-card-header">
+                    <i class="far fa-building"></i>
+                    <h3>Site Profissional</h3>
+                </div>
+                <div class="pricing-card-price">3.500 MT</div>
+                <ul class="pricing-card-features">
+                    <li><i class="far fa-check-circle"></i> 15 páginas</li>
+                    <li><i class="far fa-check-circle"></i> Catálogo de produtos</li>
+                    <li><i class="far fa-check-circle"></i> Integração WhatsApp</li>
+                    <li><i class="far fa-check-circle"></i> Google Maps</li>
+                </ul>
+                <div style="color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 1rem;">Prazo: 2 dias | 2x 1.750 MT</div>
+            </div>
+            
+            <div class="pricing-card fade-up">
+                <div class="pricing-card-header">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>E-commerce</h3>
+                </div>
+                <div class="pricing-card-price">6.900 MT</div>
+                <ul class="pricing-card-features">
+                    <li><i class="far fa-check-circle"></i> Loja virtual completa</li>
+                    <li><i class="far fa-check-circle"></i> Carrinho de compras</li>
+                    <li><i class="far fa-check-circle"></i> Gateway de pagamento</li>
+                    <li><i class="far fa-check-circle"></i> Gestão de estoque</li>
+                </ul>
+                <div style="color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 1rem;">Prazo: 2 dias | 4x 1.725 MT</div>
+            </div>
+            
+            <div class="pricing-card fade-up">
+                <div class="pricing-card-header">
+                    <i class="far fa-gem"></i>
+                    <h3>Site Premium</h3>
+                </div>
+                <div class="pricing-card-price">8.900 MT</div>
+                <ul class="pricing-card-features">
+                    <li><i class="far fa-check-circle"></i> Efeitos de scroll</li>
+                    <li><i class="far fa-check-circle"></i> Transições 3D</li>
+                    <li><i class="far fa-check-circle"></i> Design exclusivo</li>
+                    <li><i class="far fa-check-circle"></i> Performance otimizada</li>
+                </ul>
+                <div style="color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 1rem;">Prazo: 12 dias | 6x 1.483 MT</div>
+            </div>
+            
+            <div class="pricing-card fade-up">
+                <div class="pricing-card-header">
+                    <i class="far fa-chart-bar"></i>
+                    <h3>Landing Page</h3>
+                </div>
+                <div class="pricing-card-price">2.900 MT</div>
+                <ul class="pricing-card-features">
+                    <li><i class="far fa-check-circle"></i> Alta conversão</li>
+                    <li><i class="far fa-check-circle"></i> Captura de leads</li>
+                    <li><i class="far fa-check-circle"></i> Botões estratégicos</li>
+                    <li><i class="far fa-check-circle"></i> Design persuasivo</li>
+                </ul>
+                <div style="color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 1rem;">Prazo: 4 dias | 2x 1.450 MT</div>
+            </div>
+            
+            <div class="pricing-card fade-up">
+                <div class="pricing-card-header">
+                    <i class="far fa-address-card"></i>
+                    <h3>Cartão Digital</h3>
+                </div>
+                <div class="pricing-card-price">1.200 MT</div>
+                <ul class="pricing-card-features">
+                    <li><i class="far fa-check-circle"></i> Cartão virtual</li>
+                    <li><i class="far fa-check-circle"></i> QR code personalizado</li>
+                    <li><i class="far fa-check-circle"></i> Botão WhatsApp</li>
+                    <li><i class="far fa-check-circle"></i> Informações completas</li>
+                </ul>
+                <div style="color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 1rem;">Prazo: 2 dias</div>
+            </div>
+            
+            <div class="pricing-card fade-up">
+                <div class="pricing-card-header">
+                    <i class="far fa-images"></i>
+                    <h3>Portfólio</h3>
+                </div>
+                <div class="pricing-card-price">3.200 MT</div>
+                <ul class="pricing-card-features">
+                    <li><i class="far fa-check-circle"></i> Galeria de imagens</li>
+                    <li><i class="far fa-check-circle"></i> Projetos</li>
+                    <li><i class="far fa-check-circle"></i> Depoimentos</li>
+                    <li><i class="far fa-check-circle"></i> Contato profissional</li>
+                </ul>
+                <div style="color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 1rem;">Prazo: 5 dias | 2x 1.600 MT</div>
+            </div>
+        </div>
+
+        <!-- SERVIÇOS COMPLEMENTARES -->
+        <h2 class="section-title fade-up">Serviços Complementares</h2>
+
+        <table class="extras-table fade-up">
+            <thead>
+                <tr>
+                    <th>SERVIÇO</th>
+                    <th>DESCRIÇÃO</th>
+                    <th>VALOR</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><i class="far fa-registered"></i> Registo de Domínio .co.mz</td>
+                    <td>Domínio nacional (1 ano)</td>
+                    <td class="price-cell">1.200 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="far fa-globe"></i> Registo de Domínio .com</td>
+                    <td>Domínio internacional (1 ano)</td>
+                    <td class="price-cell">1.400 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-server"></i> Hospedagem de Site</td>
+                    <td>10GB, tráfego ilimitado, SSL grátis (1 ano)</td>
+                    <td class="price-cell">2.500 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="far fa-envelope"></i> E-mail Profissional</td>
+                    <td>5 contas com seu domínio</td>
+                    <td class="price-cell">Grátis*</td>
+                </tr>
+                <tr>
+                    <td><i class="far fa-image"></i> Logotipo Profissional</td>
+                    <td>Criação de logotipo + manual de identidade</td>
+                    <td class="price-cell">2.200 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="far fa-camera"></i> Pacote de Imagens</td>
+                    <td>5 imagens profissionais tratadas</td>
+                    <td class="price-cell">1.500 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-chart-line"></i> SEO Básico</td>
+                    <td>Otimização para motores de busca</td>
+                    <td class="price-cell">2.800 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-shield-alt"></i> Certificado SSL</td>
+                    <td>Segurança e cadeado no navegador</td>
+                    <td class="price-cell">Grátis</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- MANUTENÇÃO -->
+        <h2 class="section-title fade-up">Planos de Manutenção</h2>
+
+        <table class="maintenance-table fade-up">
+            <thead>
+                <tr>
+                    <th>PLANO</th>
+                    <th>DESCRIÇÃO</th>
+                    <th>VALOR MENSAL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><i class="fas fa-wrench"></i> Básica</td>
+                    <td>Backups mensais, atualizações, 1h de alterações</td>
+                    <td class="price-cell">500 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-tools"></i> Profissional</td>
+                    <td>Backups semanais, 3h de alterações, suporte prioritário</td>
+                    <td class="price-cell">1.200 MT</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-crown"></i> Premium</td>
+                    <td>Backups diários, alterações ilimitadas, monitoramento 24/7</td>
+                    <td class="price-cell">2.500 MT</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- COMPARATIVO -->
+        <h2 class="section-title fade-up">Comparativo de Recursos</h2>
+
+        <table class="comparison-table fade-up">
+            <thead>
+                <tr>
+                    <th>RECURSO</th>
+                    <th>BÁSICO</th>
+                    <th>PROFISSIONAL</th>
+                    <th>ECOMMERCE</th>
+                    <th>PREMIUM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="feature-item">Número de páginas</td>
+                    <td class="yes">1</td>
+                    <td class="yes">5</td>
+                    <td class="yes">10</td>
+                    <td class="yes">Ilimitado</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">Design responsivo</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">Catálogo de produtos</td>
+                    <td class="no">—</td>
+                    <td class="yes">10 itens</td>
+                    <td class="yes">50 itens</td>
+                    <td class="yes">Ilimitado</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">WhatsApp integrado</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">Formulário de contato</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">Google Maps</td>
+                    <td class="no">—</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">Painel de controle</td>
+                    <td class="no">—</td>
+                    <td class="limited">Básico</td>
+                    <td class="yes">Completo</td>
+                    <td class="yes">Completo</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">Efeitos de animação</td>
+                    <td class="no">—</td>
+                    <td class="limited">Básicos</td>
+                    <td class="limited">Básicos</td>
+                    <td class="yes">Avançados</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">SEO básico</td>
+                    <td class="no">—</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td class="feature-item">Suporte incluso</td>
+                    <td class="limited">15 dias</td>
+                    <td class="yes">30 dias</td>
+                    <td class="yes">45 dias</td>
+                    <td class="yes">60 dias</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- DESCONTOS -->
+        <h2 class="section-title fade-up">Descontos Especiais</h2>
+        
+        <table class="extras-table fade-up">
+            <thead>
+                <tr>
+                    <th>CONDIÇÃO</th>
+                    <th>DESCONTO</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><i class="far fa-gem"></i> Pacote completo (Site + Domínio + Hospedagem)</td>
+                    <td><span class="discount">-15%</span></td>
+                </tr>
+                <tr>
+                    <td><i class="far fa-handshake"></i> Indicação de cliente</td>
+                    <td><span class="discount">-10% na próxima compra</span></td>
+                </tr>
+                <tr>
+                    <td><i class="far fa-credit-card"></i> Pagamento à vista</td>
+                    <td><span class="discount">-5%</span></td>
+                </tr>
+                <tr>
+                    <td><i class="far fa-building"></i> Empresas registadas em Moçambique</td>
+                    <td><span class="discount">-10%</span></td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-rocket"></i> Primeiros 5 clientes (lançamento)</td>
+                    <td><span class="discount">-20%</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- NOTA -->
+        <div class="note fade-up">
+            <i class="fas fa-info-circle"></i> 
+            <strong>Informações importantes:</strong> Todos os preços incluem design personalizado e código otimizado. Prazos começam após envio de todo conteúdo (textos, imagens, logo). Pagamentos via depósito, transferência ou dinheiro.
+        </div>
+
+        <!-- BOTÕES -->
+        <div class="btn-group">
+            <a href="#" class="btn"><i class="fab fa-whatsapp"></i> SOLICITAR PROPOSTA</a>
+            <a href="#" class="btn btn-outline"><i class="far fa-file-pdf"></i> BAIXAR TABELA</a>
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="footer fade-up">
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> +258 870293855</span>
+                <span><i class="far fa-envelope"></i> vantixtech@gmail.com</span>
+                <span><i class="fas fa-map-marker-alt"></i> Maputo, Moçambique</span>
+            </div>
+            <p>© 2026 VANTIX TECH • Soluções Digitais • Todos os direitos reservados</p>
+            <p style="margin-top: 0.5rem; font-size: 0.7rem;">Preços acessíveis • Parcelamento em até 6x • Sem juros</p>
+        </div>
+    </div>
+
+    <!-- SCRIPT SCROLL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-up');
+            
+            function checkFade() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (elementTop < windowHeight * 0.9) {
+                        element.classList.add('visible');
+                    }
+                });
+            }
+            
+            checkFade();
+            
+            window.addEventListener('scroll', () => {
+                requestAnimationFrame(checkFade);
+            });
+        });
+    </script>
+</body>
+</html>
